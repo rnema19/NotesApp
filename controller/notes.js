@@ -1,6 +1,6 @@
 const { client } = require("../lib/config");
 const {getAllNotesForUser,createNewNote,getNoteByIdQueryFn,
-deleteNoteById,updateExistingNote, getPriorityNotes,shareNoteById} = require("../model/notes")
+deleteNoteById,updateExistingNote,shareNoteById} = require("../model/notes")
 require("dotenv").config();
 
 async function getUserIdFromJwt(req) {
@@ -293,44 +293,6 @@ async function shareNote(req, res) {
     }
 }
 
-async function getTopPriorityNotes(req,res) {
-    try {
-        let userId = await getUserIdFromJwt(req);
-        if (!userId) {
-            return res.status(401).json({
-                status: false,
-                message: "Unauthorized"
-            });
-        }
-
-        let priorityNotes = await getPriorityNotes(userId);
-
-        return res.status(200).json({
-            status: true,
-            message: "Priority notes fetched successfully",
-            data: priorityNotes
-        });
-    }
-    catch (error) {
-        console.log("Error in getTopPriorityNotes: ", getTopPriorityNotes);
-    }
-}
-
-async function getAboutFeature(req,res) {
-    try{
-        return res.status(200).json({
-            status: true,
-            name: process.env.name,
-            email: process.env.email,
-            my_features: {
-                "Priority Notes": "Allows users to create list some of their top 3 important notes to be done in order of their creation.",
-            }
-        });
-    }
-    catch (error) {
-        console.log("Error in getAboutFeature: ", error);
-    }
-}
 
 module.exports = {
     getAllNotes,
@@ -338,7 +300,5 @@ module.exports = {
     createNote,
     updateNote,
     deleteNote,
-    shareNote,
-    getTopPriorityNotes,
-    getAboutFeature
+    shareNote
 };

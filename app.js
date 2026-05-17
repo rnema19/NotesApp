@@ -1,6 +1,7 @@
 const express = require("express");
 const userRoutes = require("./routes/user");
 const notesRoutes = require("./routes/notes");
+const featureRoutes = require("./routes/featureRoutes");
 const { connectDB } = require("./lib/config");
 const { initializeDatabase } = require("./lib/index");
 
@@ -9,6 +10,7 @@ const app = express();
 app.use(express.json());
 app.use(userRoutes);
 app.use(notesRoutes);
+app.use(featureRoutes);
 
 app.get("/", (req, res) => {
     return res.status(200).json({
